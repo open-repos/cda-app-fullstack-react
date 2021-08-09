@@ -1,0 +1,24 @@
+{
+  "name": "projet-04-creation-application-fullstack-09-13-aout",
+  "version": "1.0.0",
+  "description": "parcel + Typescript + react",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@gitlab.com/formation-cda1/projet-04-creation-application-fullstack-09-13-aout.git"
+  },
+  "author": "Anria Capai",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/formation-cda1/projet-04-creation-application-fullstack-09-13-aout/issues"
+  },
+  "homepage": "https://gitlab.com/formation-cda1/projet-04-creation-application-fullstack-09-13-aout#readme",
+  "devDependencies": {
+    "@parcel/transformer-less": "^2.0.0-rc.0",
+    "parcel": "^2.0.0-rc.0",
+    "typescript": "^4.3.5"
+  }
+}

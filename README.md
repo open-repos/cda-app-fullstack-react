@@ -2,18 +2,19 @@
 
 Lien vers l'explication du projet [ICI](https://www.notion.so/Cr-ation-d-une-application-FULLSTACK-f1ca18c60dc34750ac60dc0c7a37116c)
 
-
 ## Explication Initialisation BACK
 
+---
+
 - Etapes réalisées:
-   - Création d'un dossier API  `mkdir api`puis `cd api/`
-   - Initialisation du projet avec node package manager `npm init` (réponse à différente question notamment le repo, l'auteur, la description du projet, les éventuels tests, le nom du projet constitue le nom du dossier `root`)
-    - Installation des libraires `npm install --save-dev typescript ts-node @types/node nodemon`.
-      - Explications détaillés de la commande ci dessus:
-        - `typescript`cette installation permet de lui dire qu'on va coder avec le langage typescript
-        - `ts-node`pour faire du typescript avec node
-        - `@types/node` pour pouvoir "typer" les variables , utiliser des interfaces (ce qui vient se rajouter a javascript)
-        - `nodemon` pour lancer un processus node et le "watcher" pour qu'il se redémarre à chaque fois
+  - Création d'un dossier API  `mkdir api`puis `cd api/`
+  - Initialisation du projet avec node package manager `npm init` (réponse à différente question notamment le repo, l'auteur, la description du projet, les éventuels tests, le nom du projet constitue le nom du dossier `root`)
+  - Installation des libraires `npm install --save-dev typescript ts-node @types/node nodemon`.
+    - Explications détaillés de la commande ci dessus:
+      - `typescript`cette installation permet de lui dire qu'on va coder avec le langage typescript
+      - `ts-node`pour faire du typescript avec node
+      - `@types/node` pour pouvoir "typer" les variables , utiliser des interfaces (ce qui vient se rajouter a javascript)
+      - `nodemon` pour lancer un processus node et le "watcher" pour qu'il se redémarre à chaque fois
 
 - Lorsqu'on code en `typescript`il faut créer un fichier **tsconfig.json**.  Si on a pas installé de manière globale ou local le tsconfig on peut taper la commande suivant pour générer le **tsconfig.json** :  "`npx tsc --init`"
 
@@ -32,17 +33,16 @@ const greetings = async () => {
 greetings();
 ```
 
-
 - La commande "`npx tsc`" créer un fichier dist dans lequel se trouve les fichiers typescript convertit en javascript
 
-- Dans le package "`package.json`" il est possible de créer des `scripts`pour pouvoir executer ces scripts de bases de cette manière "npm run 'nom du scrip'" , exemple : 
+- Dans le package "`package.json`" il est possible de créer des `scripts`pour pouvoir executer ces scripts de bases de cette manière "npm run 'nom du scrip'" , exemple :
 
     ```
     npm run build
     ```
 
-    Ci dessous ce trouve les script ajouté dans le fichier "`package.son`" : 
-    
+    Ci dessous ce trouve les script ajouté dans le fichier "`package.son`" :
+
     ```
     "scripts": {
     "watch": "npx tsc -w",
@@ -53,4 +53,81 @@ greetings();
   },
    ```
 
+## Explication Initialisation FRONT
 
+---
+
+Pour le coté Front, on va créer et aller dans les dossiers "`mkdir web; cd web; mkdir src; cd src`".
+
+On va ensuite créer un fichier "`index.html`" dans le chemin "`./web/src/`".
+
+On créer un également un fichier **typescript** "`index.ts`" pour l'appeler dans le fichier "`index.html`" . Qui DOIT se placer en fin de la balise `<body>` , à savoir une fois que le DOM est rendu.
+
+On peut installer les libraires souhaitées via la commande suivant : 
+
+```sh
+npm install --save-dev parcel typescript
+```
+
+**"Parcel"** est un bundler qui va lancer un server pour nous et traduire notre fichier "`index.ts`" en langage javascript.  Comparé au back il va remplacer le `node` et le `tsc`. Il va servir de "builder" et d' "executable".
+En appelant la commande ci dessous , **Parcel**  va "watcher" et "construire" notre appli. On peut voir que le dossier "dist" a été  créée suite à la commande ci dessous. :
+
+```sh
+npx parcel ./src/index.html
+```
+
+**Parcel** va interprété notre code html et va convertir à la fois le style "`less`" et notre script typescript "`index.ts`" dans le langage requis pour être lu à savoir, respectivement, le "`css`" et "`javascript`".
+
+
+Dernière explication concernant la partie front , il s'agit d'expliquer la ligne de commande suivante, qui est présente dans le fichier "`index.ts`":
+
+```ts
+//Fichier index.ts
+...
+const toggleThemeButton = document.getElementById('toggle-switch-theme-color')
+toggleThemeButton.addEventListener('click', () => {
+    document.body.classList.toggle('dark')
+})
+...
+```
+
+La premiere ligne de code permet de créer une varibale `toogleThemButton`qui va , par l'intermédiaire de l'API du browser "document", venir "écouter" l'élément HTML dont l'`id` est "`'toggle-switch-theme-color'`". 
+Ensuite a chaque fois que cet élément est "cliquez", "event" qu'on écoute, on va ajouter au "`body`" du HTML la class "`dark`" qui est défini dans notre fichier "`style.less`". 
+
+
+## Explication 3eme partie
+
+---
+
+Dans la partie BACK dossier **/api**.
+On va faire l'installation "express" avec la commande : "`npm install --save express`"
+
+L'idée est de créer un framework from scratch avec express.
+
+Lorsqu'on ajout une librairie on va ajouter les "types" pour coder en **typescript**.
+Pour installer les types il faut utiliser la commande : "`npm install --save-dev @types/express`".
+
+Création d"un fichier "`server.ts`".
+Dans ce fichier, on va :
+
+- importer les "`types`" d'express avec la commande : "`import express from express`"
+- créer une fonction "`createServer`" dont la constante est une interface dont le type se déclare : "`Express.Application`"
+- On appelle ensuite cette fonction dans le fichier typescript "`index.ts`" . Dans ce fichier , on va créer un server grace à la fonction importer et on va "écouter" le server grâce à la commande : "`server.listen('numéro de port',fonction fléché a executer)`" soit un exemple : "`server.listen(3003,() => { console.log("site en écoute sur le serveur port 3003")})`".
+- ATTENTION , il ne faut pas indiquer directement le port dans notre fichier script "`.ts`". Il faut créer des variables d'environnements. Pour cela il faut créer un fichier "`.env`" à la racine du dossier "`./src`" .
+  - Pour ajouter des variables d'environnent dans le "`.env`" , on va d'abord éxécuter la comamnde:
+
+        ```sh
+        npm i -D dotenv
+        ```
+
+  - On peut ensuite importer cette libraire "``dotenv`" dans notre fichier "`ts`" avec la commande suivante :
+
+        ```ts
+        import dotenv from 'dotenv'
+        ```
+
+  - Le fichier "`.env`" accepte donc la définition de varibale , voir exemple ci dessous : 
+
+    ```sh
+    
+    ```
