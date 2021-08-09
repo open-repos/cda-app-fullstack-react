@@ -100,7 +100,7 @@ Ensuite a chaque fois que cet élément est "cliquez", "event" qu'on écoute, on
 ---
 
 Dans la partie BACK dossier **/api**.
-On va faire l'installation "express" avec la commande : "`npm install --save express`"
+On va faire utiliser Express qui est un framework minimaliste. Pour cela on fait  l'installation avec la commande : "`npm install --save express`".
 
 L'idée est de créer un framework from scratch avec express.
 
@@ -113,7 +113,7 @@ Dans ce fichier, on va :
 - importer les "`types`" d'express avec la commande : "`import express from express`"
 - créer une fonction "`createServer`" dont la constante est une interface dont le type se déclare : "`Express.Application`"
 - On appelle ensuite cette fonction dans le fichier typescript "`index.ts`" . Dans ce fichier , on va créer un server grace à la fonction importer et on va "écouter" le server grâce à la commande : "`server.listen('numéro de port',fonction fléché a executer)`" soit un exemple : "`server.listen(3003,() => { console.log("site en écoute sur le serveur port 3003")})`".
-- ATTENTION , il ne faut pas indiquer directement le port dans notre fichier script "`.ts`". Il faut créer des variables d'environnements. Pour cela il faut créer un fichier "`.env`" à la racine du dossier "`./src`" .
+- ATTENTION , il ne faut pas indiquer directement le port dans notre fichier script "`.ts`". Il faut créer des variables d'environnements. Pour cela il faut créer un fichier "`.env`" à la racine du dépot/projet local .
   - Pour ajouter des variables d'environnent dans le "`.env`" , on va d'abord éxécuter la comamnde:
 
         ```sh
@@ -129,5 +129,15 @@ Dans ce fichier, on va :
   - Le fichier "`.env`" accepte donc la définition de varibale , voir exemple ci dessous : 
 
     ```sh
-    
+    PORT = 3002
+    NODE_ENV = developpement
     ```
+
+On pense à re-executer les deux commandes suivantes pour "build" et "watch"  (grâce aux deux scripts créés dans notre package.json) l'execution de notre fichier "typescript" : 
+
+```ts
+npm run dev
+npm run watch
+```
+
+
