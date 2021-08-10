@@ -2,6 +2,8 @@
 
 Lien vers l'explication du projet [ICI](https://www.notion.so/Cr-ation-d-une-application-FULLSTACK-f1ca18c60dc34750ac60dc0c7a37116c)
 
+VOIR Lien UTILES RESTAPI sur notion. 
+
 ## Explication Initialisation BACK
 
 ---
@@ -141,3 +143,47 @@ npm run watch
 ```
 
 
+## Explication Partie 4 - Express Router
+
+## ENV
+
+La bonne pratique pour le fichier "`.env`" est de mettre la définition du chemin et de l'appel des variables dans un fichier externe que l'on nomme "`config.ts`" .  
+On immportera par la suite nos variables du "`.env`" par l'intermédiaire de ce fichier "`config.ts`".
+
+### Router
+
+Création d'un fichier "`router.ts`". Une route reçoit une requêt et envoie une réponse (HTTP). 
+
+Dans ce fichier,on importe request et response sont deux types (interface) d' "`express`".  On importe également une fonction "`Router`".
+
+Définition de notre router via la commande : 
+
+```ts
+const mainRouter: Router = Router();
+export default mainRouter
+// un seul export par défault qui du coup peut être importé sous un nom personnalisé dans un aute fichier. 
+```
+
+Dans le fichier "`server.ts`" on va venir fair la configuration de notre router.  
+
+Quand on crée le server on va utilsier notre  "`router`" en tapant la commande : 
+:
+
+```ts
+server.use('',router);
+```
+
+On va définir nos routes et voir ce qui se passe dans les requêtes / réponses  dans le fichier "`router.ts`" : 
+
+```ts
+mainRouter.get('/', (req,res) => {
+  console.log('Request:', req)
+  console.log('Response', res)
+})
+```
+
+Le "`header`" en HTTP correspond aux informations liées à la demande (qui demande quoi, de quelle manière)
+
+### BasURL
+
+Création dans le fichier "`.env`" on va créer des variables "`APP_BASE_URL`" pour pouvoir gérer les routes selon les versions, dev, prod, Api etc. 
