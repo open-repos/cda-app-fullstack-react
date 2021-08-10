@@ -2,7 +2,7 @@
 
 Lien vers l'explication du projet [ICI](https://www.notion.so/Cr-ation-d-une-application-FULLSTACK-f1ca18c60dc34750ac60dc0c7a37116c)
 
-VOIR Lien UTILES RESTAPI sur notion. 
+VOIR Lien UTILES RESTAPI sur notion.
 
 ## Explication Initialisation BACK
 
@@ -65,7 +65,7 @@ On va ensuite créer un fichier "`index.html`" dans le chemin "`./web/src/`".
 
 On créer un également un fichier **typescript** "`index.ts`" pour l'appeler dans le fichier "`index.html`" . Qui DOIT se placer en fin de la balise `<body>` , à savoir une fois que le DOM est rendu.
 
-On peut installer les libraires souhaitées via la commande suivant : 
+On peut installer les libraires souhaitées via la commande suivant :
 
 ```sh
 npm install --save-dev parcel typescript
@@ -80,7 +80,6 @@ npx parcel ./src/index.html
 
 **Parcel** va interprété notre code html et va convertir à la fois le style "`less`" et notre script typescript "`index.ts`" dans le langage requis pour être lu à savoir, respectivement, le "`css`" et "`javascript`".
 
-
 Dernière explication concernant la partie front , il s'agit d'expliquer la ligne de commande suivante, qui est présente dans le fichier "`index.ts`":
 
 ```ts
@@ -93,9 +92,8 @@ toggleThemeButton.addEventListener('click', () => {
 ...
 ```
 
-La premiere ligne de code permet de créer une varibale `toogleThemButton`qui va , par l'intermédiaire de l'API du browser "document", venir "écouter" l'élément HTML dont l'`id` est "`'toggle-switch-theme-color'`". 
-Ensuite a chaque fois que cet élément est "cliquez", "event" qu'on écoute, on va ajouter au "`body`" du HTML la class "`dark`" qui est défini dans notre fichier "`style.less`". 
-
+La premiere ligne de code permet de créer une varibale `toogleThemButton`qui va , par l'intermédiaire de l'API du browser "document", venir "écouter" l'élément HTML dont l'`id` est "`'toggle-switch-theme-color'`".
+Ensuite a chaque fois que cet élément est "cliquez", "event" qu'on écoute, on va ajouter au "`body`" du HTML la class "`dark`" qui est défini dans notre fichier "`style.less`".
 
 ## Explication 3eme partie
 
@@ -128,20 +126,19 @@ Dans ce fichier, on va :
         import dotenv from 'dotenv'
         ```
 
-  - Le fichier "`.env`" accepte donc la définition de varibale , voir exemple ci dessous : 
+  - Le fichier "`.env`" accepte donc la définition de varibale , voir exemple ci dessous :
 
     ```sh
     PORT = 3002
     NODE_ENV = developpement
     ```
 
-On pense à re-executer les deux commandes suivantes pour "build" et "watch"  (grâce aux deux scripts créés dans notre package.json) l'execution de notre fichier "typescript" : 
+On pense à re-executer les deux commandes suivantes pour "build" et "watch"  (grâce aux deux scripts créés dans notre package.json) l'execution de notre fichier "typescript" :
 
 ```ts
 npm run dev
 npm run watch
 ```
-
 
 ## Explication Partie 4 - Express Router
 
@@ -152,11 +149,11 @@ On immportera par la suite nos variables du "`.env`" par l'intermédiaire de ce 
 
 ### Router
 
-Création d'un fichier "`router.ts`". Une route reçoit une requêt et envoie une réponse (HTTP). 
+Création d'un fichier "`router.ts`". Une route reçoit une requêt et envoie une réponse (HTTP).
 
 Dans ce fichier,on importe request et response sont deux types (interface) d' "`express`".  On importe également une fonction "`Router`".
 
-Définition de notre router via la commande : 
+Définition de notre router via la commande :
 
 ```ts
 const mainRouter: Router = Router();
@@ -166,14 +163,14 @@ export default mainRouter
 
 Dans le fichier "`server.ts`" on va venir fair la configuration de notre router.  
 
-Quand on crée le server on va utilsier notre  "`router`" en tapant la commande : 
+Quand on crée le server on va utilsier notre  "`router`" en tapant la commande :
 :
 
 ```ts
 server.use('',router);
 ```
 
-On va définir nos routes et voir ce qui se passe dans les requêtes / réponses  dans le fichier "`router.ts`" : 
+On va définir nos routes et voir ce qui se passe dans les requêtes / réponses  dans le fichier "`router.ts`" :
 
 ```ts
 mainRouter.get('/', (req,res) => {
@@ -186,4 +183,20 @@ Le "`header`" en HTTP correspond aux informations liées à la demande (qui dema
 
 ### BasURL
 
-Création dans le fichier "`.env`" on va créer des variables "`APP_BASE_URL`" pour pouvoir gérer les routes selon les versions, dev, prod, Api etc. 
+Création dans le fichier "`.env`" on va créer des variables "`APP_BASE_URL`" pour pouvoir gérer les routes selon les versions, dev, prod, Api etc.
+
+## Explication Partie 5  - Initialisation de notre router d'API
+
+On rajoute libraire AXIOS, permettant de faire des requêtes HTTP et donc se connecter rapidement à notre API. AXIOS est sur les PROMISE et donc nous permet de faire des fonctions "`async`" et d'utiliser "`await`" pour nos requêtes HTTP.  
+
+```sh
+npm i -D axios
+```
+
+Puis on va externaliser notre utilisation de AXIOS dans une fichier "`api.ts`".  
+
+### CORS  
+
+Les cors sont en gros qui a le droit de faire les call d'API. Qui peut faire des choses sur mon API.  
+
+Les "`origin`" de CORS doivent être mis dans le fichier "`.env`"  
