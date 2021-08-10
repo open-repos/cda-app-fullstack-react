@@ -6,8 +6,7 @@ const greetings = async () => {
 
     console.log(await api.get('/'))
 
-    console.log(typeof message)
-    console.log(message)
+    console.log('Axios response ->', message)
 }
 
 greetings();
