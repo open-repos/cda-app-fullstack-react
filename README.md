@@ -195,11 +195,14 @@ mainRouter.get('/', (req,res) => {
 
 Le "`header`" en HTTP correspond aux informations liées à la demande (qui demande quoi, de quelle manière)
 
-### BasURL
+### BaseURL
 
 Création dans le fichier "`.env`" on va créer des variables "`APP_BASE_URL`" pour pouvoir gérer les routes selon les versions, dev, prod, Api etc.
 
 ## Explication Partie 5  - Initialisation de notre router d'API
+
+⚠️ Attention penser à ajouter `type="module"` dans le tag script de notre "`index.html`" car c'est parcel qui construit et du coup il faut lui préciser que c'est des types modules pour lui dire qu'il y a des imports ("dont notre import axios")  ⚠️
+
 
 On rajoute libraire AXIOS, permettant de faire des requêtes HTTP et donc se connecter rapidement à notre API. AXIOS est sur les PROMISE et donc nous permet de faire des fonctions "`async`" et d'utiliser "`await`" pour nos requêtes HTTP.  
 

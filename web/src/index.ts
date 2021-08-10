@@ -1,5 +1,11 @@
+// import axios from 'axios'
+import api from "./utils/api"
+
 const greetings = async () => {
     const message: string = "Hello web CPROM"
+
+    console.log(await api.get('/'))
+
     console.log(typeof message)
     console.log(message)
 }
