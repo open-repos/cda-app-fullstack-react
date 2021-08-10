@@ -2,7 +2,7 @@ import {Router, Request, Response} from 'express';
 
 const mainRouter: Router = Router();
 
-mainRouter.get("/", (req,res) => {
+mainRouter.get("/", (_: Request,res: Response) => {
     res.send('voici la raince')
 })
 
