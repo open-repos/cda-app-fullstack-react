@@ -217,3 +217,29 @@ Puis on va externaliser notre utilisation de AXIOS dans une fichier "`api.ts`".
 Les cors sont en gros qui a le droit de faire les call d'API. Qui peut faire des choses sur mon API.  
 
 Les "`origin`" de CORS doivent être mis dans le fichier "`.env`"  
+
+
+## Explication Partie 6 - PRISMA
+
+Dans le dossier "`api`" on installe prisma .  
+
+```sh
+npm install --save-dev  prisma
+```
+
+Toujours dans "`api`" on fait pour faire un projet from scratch:  
+
+```sh
+npx prisma init
+```
+
+On supprime le "`.env`" .  
+
+On fait ensuite un migrate pour monter notre base de données . Il va créer les tables pour nous.  
+
+Déplacement du schema de la base de données dans le dossier src. ⚠️ Pensez à préciser le chemin dans le package.json.
+
+⚠️ 🔴 Une migration / migrate permet de prendre le schéma défini par prisma et crée les tables dans notre database. 
+L'utilité de faire des migrations c'est de pouvoir avoir un historique des modifications de la database. 
+
+Possibilité de gérer avec une interface notre base de données avec prisma studio. 
