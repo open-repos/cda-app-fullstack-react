@@ -10,8 +10,6 @@ g { color: Green }
 - <o>TODO:</o> Less important thing to do
 - <g>DONE:</g> Breath deeply and improve karma
 
-
-
 # Projet Creation d'applicaiton FULLSTACK 09-13-08
 
 Lien vers l'explication du projet [ICI](https://www.notion.so/Cr-ation-d-une-application-FULLSTACK-f1ca18c60dc34750ac60dc0c7a37116c)
@@ -203,7 +201,6 @@ Création dans le fichier "`.env`" on va créer des variables "`APP_BASE_URL`" p
 
 ⚠️ Attention penser à ajouter `type="module"` dans le tag script de notre "`index.html`" car c'est parcel qui construit et du coup il faut lui préciser que c'est des types modules pour lui dire qu'il y a des imports ("dont notre import axios")  ⚠️
 
-
 On rajoute libraire AXIOS, permettant de faire des requêtes HTTP et donc se connecter rapidement à notre API. AXIOS est sur les PROMISE et donc nous permet de faire des fonctions "`async`" et d'utiliser "`await`" pour nos requêtes HTTP.  
 
 ```sh
@@ -217,7 +214,6 @@ Puis on va externaliser notre utilisation de AXIOS dans une fichier "`api.ts`".
 Les cors sont en gros qui a le droit de faire les call d'API. Qui peut faire des choses sur mon API.  
 
 Les "`origin`" de CORS doivent être mis dans le fichier "`.env`"  
-
 
 ## Explication Partie 6 - PRISMA
 
@@ -239,7 +235,53 @@ On fait ensuite un migrate pour monter notre base de données . Il va créer les
 
 Déplacement du schema de la base de données dans le dossier src. ⚠️ Pensez à préciser le chemin dans le package.json.
 
-⚠️ 🔴 Une migration / migrate permet de prendre le schéma défini par prisma et crée les tables dans notre database. 
-L'utilité de faire des migrations c'est de pouvoir avoir un historique des modifications de la database. 
+⚠️ 🔴 Une migration / migrate permet de prendre le schéma défini par prisma et crée les tables dans notre database.
+L'utilité de faire des migrations c'est de pouvoir avoir un historique des modifications de la database.
 
-Possibilité de gérer avec une interface notre base de données avec prisma studio. 
+Possibilité de gérer avec une interface notre base de données avec prisma studio.
+
+## Explication Partie 7 - Front React
+
+Explication dans le lien [ICI](https://www.notion.so/Parcel-React-Redux-f269ee47f4f844818e0933d28d44681e)
+
+Dans le dossier `web`.
+Installation de React avec la commande: `npm install --save-dev react`
+
+On modifier l'architecture de notre dossier `web`. On place les fichiers "`api.ts constant.ts`" dans un dossier `js/utils`.
+
+On crée un fichier `index.html` à la racine de notre dossier que l'on vient de créée "`js`".
+
+Les packages nécéssaire pouvoir faire du REACT an appli web :
+`npm install --save-dev react-dom`.
+Installez aussi les "types" pour avoir React `npm install --save-dev @types/react`
+
+Lorsqu'on crée un composant en React par une fonction fléchée , l'équivalent en Vanilla JS c'est par exemple : `document.body.appendChild('h2')`.
+
+LifeCycle d'un composant (=noeud):
+
+1. Composant est ajouté dans le DOM :
+   - Exmeple Vannilla JS : `document.body.appendChild(subtitle)`
+2. COmposé mise à jour dans le DOM
+   - Exemple Vannilla JS : `subtitle.innerHTML="text update"`
+3. Composant sort du DOM
+   - Exemple Vannilla JS : `document.body.removeChild(subtitle)"`
+
+Librairie appelé : "Hook" dont :
+
+- `useEffect`
+  
+  ```tsx
+  //useEffect va 'trigger' quand le composant est monté  et quand il s'update
+  //
+  import React, {useEffect} from "react"
+  ```
+  En deuxieme paramètre on peut préciser ce que l'on veut surveiller comme 'useState' 
+
+- `useState`
+
+  ```tsx
+  //useState va permettre d'être trigger par le useEffect
+  //
+  import React, {useState} from "react"
+  ```
+
