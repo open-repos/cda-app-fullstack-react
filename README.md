@@ -291,6 +291,15 @@ Librairie appelé : "Hook" dont :
   //useState va permettre d'être trigger par le useEffect
   //
   import React, {useState} from "react"
+
+  // L'utilisation de state correspond aux différentes variables qui vont pouvroi évoluer
+  //Mes states
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+    const [error, setError] = useState(null)
+    const [fieldError, setFieldError] = useState(null)
+    const [isLoading, setIsLoading] = useState(false)
+
   ```
 
 Création d'un dossier component (composant simple )

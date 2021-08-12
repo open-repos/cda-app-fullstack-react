@@ -3,9 +3,10 @@ import { useDispatch, useSelector } from 'react-redux'
 import { BrowserRouter as Router, Route, Switch, Link } from 'react-router-dom'
 
 //Our parents containers
-import Login from './pages/login'
+import {Login} from './pages/login'
 import Home from './pages/home'
-
+import {Posts}  from './pages/posts'
+import {Register}  from './pages/register'
 
 
 // TEST OK PAR RAPPORT AU LIVECODING DE MERCREDI 11 AOUT
@@ -84,13 +85,23 @@ const App = () => {
                     <li>
                         <Link to="/login">Login</Link>
                     </li>
+                    <li>
+                        <Link to="/register">Register</Link>
+                    </li>
+                    <li>
+                        <Link to="/posts">Post</Link>
+                    </li>
                 </ul>
             </nav>
             <Switch>
                 <Route path="/" exact component={Home} />
                 <Route path="/login" component={Login} />
+                <Route path="/register" component={Register}/>
+                <Route path="/posts" component={Posts}/>
             </Switch>
         </Router>
+         
+
     )
 }
 

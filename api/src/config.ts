@@ -7,6 +7,6 @@ dotenv.config({ path: envPath + '/.env'});
 
 export const PORT=process.env.PORT 
 export const NODE_ENV=process.env.NODE_ENV
-export const APP_BASE_URL=process.env.APP_BASE_URL || "/api/v1/"
-export const DATABASE_URL=process.env.DATABASE_URL
+export const APP_BASE_URL=process.env.APP_BASE_URL || "/api/v3/"
+// export const DATABASE_URL=process.env.DATABASE_URL
 
