@@ -249,6 +249,7 @@ Possibilité de gérer avec une interface notre base de données avec prisma stu
 ## Explication Partie 7 - Front React
 
 * Vidéos LiveCoding: Enregistrement Partie 7  📹 
+* Vidéos LiveCoding: Enregistrement Partie 7 - React-state-forms  📹 
 
 Explication dans le lien [ICI](https://www.notion.so/Parcel-React-Redux-f269ee47f4f844818e0933d28d44681e)
 
@@ -304,3 +305,39 @@ Librairie appelé : "Hook" dont :
 
 Création d'un dossier component (composant simple )
 Créatio d'un dossier pages (composant complexes)
+
+
+## Explication Partie 8 - API POSTMAN et CRUD
+
+
+On peut tester sur POSTMAN nos requêtes API . 
+Exemple de reqêtes par rapport à notre bdd. 
+
+```sh
+// Sur POSTMAN
+GET "http://localhsot:3000/api/v2/posts"
+```
+
+Dans le dossier "`api/database`"  on va créer un dossier module dans lesquels on aura un dossier pour chaque table de notre bdd "`api/databse/user`".
+⚠️ On va faire un CRUD PAR MODELE (minimum syndical). ⚠️
+
+API = différentes routes qui vont nous amener a différents controller pour différent useCases. 
+
+Organisation de nos dossiers : 
+- api/module/user
+  - useCases (chauqe useCase est indépendant le cas de cette organisation 🤙)
+    - createUser
+      - `createUser.ts` (Service)
+        - ici on doit important des libraires pour "hasher" les passwords (exemple : argon2, bcrypt)
+        - `npm install --save-dev argon2`
+        - 
+      - `createUserController.ts` (permet de pouvoir recevoir reqûete et envoi une réponse GET et POST)
+        - METHODE et le nom de la ROUTE exemple : `POST -> hhtp:localhsot:3000/api/v1/users`
+        - Le controller va avoir accès a un service. Il va utiliser le service et analyser le corps de requêtes et gère la logique d'envoie une d'une réponse ⚠️<r>(le controller ne fait que ça)</r>⚠️
+      - `index.ts` : fichier pour instancier nos classes
+    - deleteUser
+    - updateUser
+
+  - `userRouter.ts` : ce fichier va permettre de définir la route pour les "users" et l'implémenter dans notre fichier principal de router `router.ts`
+  - `userRepo.ts` : fichier "repo" permettant de faire des opération dans la couche de persistence (notre base de données) . On va mettre dedans les différentes fonctions pour effectuer des actions comme `"getUserbyEmail"`,`"exist" `etc avec l'utilisation de notre `ORM`
+  
