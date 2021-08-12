@@ -16,4 +16,5 @@ const main = async () => {
     })
 }
 
+// FONCTION DE BASE OU ON CREE NOTRE SERVER , ON TETS AVEC NOTRE ORM ET UN PORT POUR ECOUTER
 main();

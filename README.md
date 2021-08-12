@@ -19,7 +19,8 @@ VOIR Lien UTILES RESTAPI sur notion.
 ## Explication Initialisation BACK
 
 ---
-* Vidéos LiveCoding: Enregistrement Partie 1 📹 
+
+- Vidéos LiveCoding: Enregistrement Partie 1 📹
 
 - Etapes réalisées:
   - Création d'un dossier API  `mkdir api`puis `cd api/`
@@ -72,7 +73,7 @@ greetings();
 
 ---
 
-* Vidéos LiveCoding: Enregistrement Partie 2 📹 
+- Vidéos LiveCoding: Enregistrement Partie 2 📹
 
 Pour le coté Front, on va créer et aller dans les dossiers "`mkdir web; cd web; mkdir src; cd src`".
 
@@ -114,7 +115,7 @@ Ensuite a chaque fois que cet élément est "cliquez", "event" qu'on écoute, on
 
 ---
 
-* Vidéos LiveCoding: Enregistrement Partie 3  📹 
+- Vidéos LiveCoding: Enregistrement Partie 3  📹
 
 Dans la partie BACK dossier **/api**.
 On va faire utiliser Express qui est un framework minimaliste. Pour cela on fait  l'installation avec la commande : "`npm install --save express`".
@@ -158,7 +159,9 @@ npm run watch
 ```
 
 ## Explication Partie 4 - Express Router
-* Vidéos LiveCoding: Enregistrement Partie 4  📹 
+
+- Vidéos LiveCoding: Enregistrement Partie 4  📹
+
 ## ENV
 
 La bonne pratique pour le fichier "`.env`" est de mettre la définition du chemin et de l'appel des variables dans un fichier externe que l'on nomme "`config.ts`" .  
@@ -203,7 +206,8 @@ Le "`header`" en HTTP correspond aux informations liées à la demande (qui dema
 Création dans le fichier "`.env`" on va créer des variables "`APP_BASE_URL`" pour pouvoir gérer les routes selon les versions, dev, prod, Api etc.
 
 ## Explication Partie 5  - Initialisation de notre router d'API
-* Vidéos LiveCoding: Enregistrement Partie 5 et 6  📹 
+
+- Vidéos LiveCoding: Enregistrement Partie 5 et 6  📹
 
 ⚠️ Attention penser à ajouter `type="module"` dans le tag script de notre "`index.html`" car c'est parcel qui construit et du coup il faut lui préciser que c'est des types modules pour lui dire qu'il y a des imports ("dont notre import axios")  ⚠️
 
@@ -248,8 +252,9 @@ Possibilité de gérer avec une interface notre base de données avec prisma stu
 
 ## Explication Partie 7 - Front React
 
-* Vidéos LiveCoding: Enregistrement Partie 7  📹 
-* Vidéos LiveCoding: Enregistrement Partie 7 - React-state-forms  📹 
+- Vidéos LiveCoding: Enregistrement Partie 7  📹
+- Vidéos LiveCoding: Enregistrement Partie 7 - React-state-forms  📹
+    - * Vidéos LiveCoding: Enregistrement Partie 7 - React-Base  📹
 
 Explication dans le lien [ICI](https://www.notion.so/Parcel-React-Redux-f269ee47f4f844818e0933d28d44681e)
 
@@ -284,7 +289,8 @@ Librairie appelé : "Hook" dont :
   //
   import React, {useEffect} from "react"
   ```
-  En deuxieme paramètre on peut préciser ce que l'on veut surveiller comme 'useState' 
+
+  En deuxieme paramètre on peut préciser ce que l'on veut surveiller comme 'useState'
 
 - `useState`
 
@@ -306,12 +312,12 @@ Librairie appelé : "Hook" dont :
 Création d'un dossier component (composant simple )
 Créatio d'un dossier pages (composant complexes)
 
+## Explication Partie 8 - BACK Implémentation Authnetification (POTSMAN, CRUD, PROJET DOSSIER API)
 
-## Explication Partie 8 - API POSTMAN et CRUD
+- Vidéos LiveCoding: Enregistrement Partie 8 - Back Implementation Authentification  📹
 
-
-On peut tester sur POSTMAN nos requêtes API . 
-Exemple de reqêtes par rapport à notre bdd. 
+On peut tester sur POSTMAN nos requêtes API .
+Exemple de reqêtes par rapport à notre bdd.
 
 ```sh
 // Sur POSTMAN
@@ -321,16 +327,17 @@ GET "http://localhsot:3000/api/v2/posts"
 Dans le dossier "`api/database`"  on va créer un dossier module dans lesquels on aura un dossier pour chaque table de notre bdd "`api/databse/user`".
 ⚠️ On va faire un CRUD PAR MODELE (minimum syndical). ⚠️
 
-API = différentes routes qui vont nous amener a différents controller pour différent useCases. 
+API = différentes routes qui vont nous amener a différents controller pour différent useCases.
 
-Organisation de nos dossiers : 
+Organisation de nos dossiers :
+
 - api/module/user
   - useCases (chauqe useCase est indépendant le cas de cette organisation 🤙)
     - createUser
       - `createUser.ts` (Service)
         - ici on doit important des libraires pour "hasher" les passwords (exemple : argon2, bcrypt)
         - `npm install --save-dev argon2`
-        - 
+        -
       - `createUserController.ts` (permet de pouvoir recevoir reqûete et envoi une réponse GET et POST)
         - METHODE et le nom de la ROUTE exemple : `POST -> hhtp:localhsot:3000/api/v1/users`
         - Le controller va avoir accès a un service. Il va utiliser le service et analyser le corps de requêtes et gère la logique d'envoie une d'une réponse ⚠️<r>(le controller ne fait que ça)</r>⚠️
@@ -339,5 +346,5 @@ Organisation de nos dossiers :
     - updateUser
 
   - `userRouter.ts` : ce fichier va permettre de définir la route pour les "users" et l'implémenter dans notre fichier principal de router `router.ts`
-  - `userRepo.ts` : fichier "repo" permettant de faire des opération dans la couche de persistence (notre base de données) . On va mettre dedans les différentes fonctions pour effectuer des actions comme `"getUserbyEmail"`,`"exist" `etc avec l'utilisation de notre `ORM`
+  - `userRepo.ts` : fichier "repo" permettant de faire des opération dans la couche de persistence (notre base de données) . On va mettre dedans les différentes fonctions pour effectuer des actions comme `"getUserbyEmail"`,`"exist"`etc avec l'utilisation de notre `ORM`
   
