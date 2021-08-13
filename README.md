@@ -254,7 +254,7 @@ Possibilité de gérer avec une interface notre base de données avec prisma stu
 
 - Vidéos LiveCoding: Enregistrement Partie 7  📹
 - Vidéos LiveCoding: Enregistrement Partie 7 - React-state-forms  📹
-    - * Vidéos LiveCoding: Enregistrement Partie 7 - React-Base  📹
+  - * Vidéos LiveCoding: Enregistrement Partie 7 - React-Base  📹
 
 Explication dans le lien [ICI](https://www.notion.so/Parcel-React-Redux-f269ee47f4f844818e0933d28d44681e)
 
@@ -348,3 +348,9 @@ Organisation de nos dossiers :
   - `userRouter.ts` : ce fichier va permettre de définir la route pour les "users" et l'implémenter dans notre fichier principal de router `router.ts`
   - `userRepo.ts` : fichier "repo" permettant de faire des opération dans la couche de persistence (notre base de données) . On va mettre dedans les différentes fonctions pour effectuer des actions comme `"getUserbyEmail"`,`"exist"`etc avec l'utilisation de notre `ORM`
   
+## Explication Partie 9 - Front Implémentation Authnetification (router Front, Guard)
+
+- Vidéos LiveCoding: Enregistrement Partie 9 - Front Implementation Authentification  📹
+
+Router en Back ce sont des endpoints qui va gérer les routes.
+Router en Front est géré par React / Angular. Gérez a ajavascript en fonctin du path renseigné. Les components seront impacté par le path selon ce que l'on aura implémenté dans le code. 

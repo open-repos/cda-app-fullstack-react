@@ -1,110 +1,75 @@
-import React ,{useEffect,useState} from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { BrowserRouter as Router, Route, Switch, Link } from 'react-router-dom'
+import React, { useEffect, useState } from "react";
 
-//Our parents containers
-import {Login} from './pages/login'
-import Home from './pages/home'
-import {Posts}  from './pages/posts'
-import {Register}  from './pages/register'
+//Route && Router
+import { BrowserRouter as Router, Switch, Route } from 'react-router-dom'
+import { AuthRoute } from './components/authRoute'
 
+import { Login } from './pages/login'
+import { Register } from './pages/register'
+import { Posts } from './pages/posts'
+import { Layout } from "./components/layout";
 
-// TEST OK PAR RAPPORT AU LIVECODING DE MERCREDI 11 AOUT
-// const App = () => {
-    
-// //useState va permettre d'être trigger par le useEffect . 
-// // le premier paramètre sera mis à jour avec le set""
-// const [title, setTitle] = useState('Hello')
-// const [counter, setCounter] = useState(0)
-// const [isLoading, setIsLoading] = useState(true)
-
-// console.log('title:', title)
-
-
-// //useEffect va 'trigger' quand le composant est monté  et quand il s'update
-// // 1er paramètre fonction ciblé 
-// // 2eme paramètre on indique QUAND on doit cibler le contenu.
-// useEffect(()=>{
-//     console.log('App has been mounted')
-// }, [])
-
-// //useEffect va 'trigger' quand le composant est monté  et quand il s'update
-// // 1er paramètre fonction ciblé 
-// // 2eme paramètre on indique QUAND on doit cibler le contenu. ICI quand le counter change
-// useEffect(()=>{
-//     console.log('App has been mounted : Counter ')
-// }, [counter])
-
-// useEffect(()=>{
-//     console.log('App has been mounted : isLoading ')
-// }, [isLoading])
-
-
-
-// const handleClick = (e) => {
-//     setTitle('Nouveau titre')
-// setCounter(counter+1)
-// if(counter===5) setIsLoading(false)
-// }
-//   // Template HTML equivalent angular  
-//     return (
-//         // on met ce React fragment "<>" pour avoir un seul wrapper 
-//         <>
-//         {isLoading && <div>Loading</div>}
-//         <div className="app-wrapper">
-//         <h1>{title} with {counter}</h1>
-//         <button onClick={handleClick} >Change my title</button>
-//         </div>
-//         </>
-//     )
-// }
-
+import { getLocalStorageItem } from "./utils/localStorage";
 
 const App = () => {
-    const dispatch = useDispatch();
-    const appState = useSelector(state => state.app)
+    //State title
+    const [title, setTitle] = useState('Hello CPROM');
+    const [counter, setCounter] = useState(0);
+    const [isLoading, setIsLoading] = useState(true);
 
+    //UseEffect qui se trigger quand le composant est monté
     useEffect(() => {
-
-        dispatch({ type: "APP_INIT" })
-
-        setTimeout(() => {
-            dispatch({ type: "APP_READY" })
-        }, 2000)
+        console.log('USEEFFECT -> App has been mounted')
+        const user = getLocalStorageItem('user');
+        console.log('user in store ?', user)
     }, [])
 
-    console.log('APP global state : ', appState)
+    //UseEffect qui se trigger quand le composant s'update
+    //UseEffect se trigger quand la variable du state counter change
+    useEffect(() => {
+        console.log('USEEFFECT -> App has been updated : Counter')
+    }, [counter])
+
+    //UseEffect qui se trigger quand le composant s'update
+    //UseEffect se trigger quand la variable du state isLoading change
+    useEffect(() => {
+        console.log('USEEFFECT -> App has been updated : IsLoading')
+    }, [isLoading])
+
+    const handleClick = (e) => {
+
+        if (counter === 5) setIsLoading(false)
+
+        console.log(e.target);
+        setTitle('Nouveau titre')
+        setCounter(counter + 1)
+    }
 
     return (
         <Router>
-            <nav>
-                <ul>
-                    <li>
-                        <Link to="/">Home</Link>
-                    </li>
-                    <li>
-                        <Link to="/login">Login</Link>
-                    </li>
-                    <li>
-                        <Link to="/register">Register</Link>
-                    </li>
-                    <li>
-                        <Link to="/posts">Post</Link>
-                    </li>
-                </ul>
-            </nav>
             <Switch>
-                <Route path="/" exact component={Home} />
+                {/* http://localhost:1234/register */}
+                <Route path="/register" component={Register} />
+                {/* http://localhost:1234/login */}
                 <Route path="/login" component={Login} />
-                <Route path="/register" component={Register}/>
-                <Route path="/posts" component={Posts}/>
+                <Layout>
+                    {/* http://localhost:1234/ */}
+                    <AuthRoute exact path="/" component={Posts} />
+                    <AuthRoute path="/posts" component={Posts} />
+                </Layout>
             </Switch>
         </Router>
-         
+        // <>
+        //   {isLoading && <div>Loading...</div>}
+        //   <div className="app-wrapper">
+        //     <h1>{title} with counter : {counter}</h1>
+        //     <button onClick={handleClick}>Change my title</button>
+        //     <Login />
+        //     <Register />
+        //     <Posts title={"Liste des posts"} />
+        //   </div>
+        // </>
+    );
+};
 
-    )
-}
-
-
-
-export default App
+export default App;
