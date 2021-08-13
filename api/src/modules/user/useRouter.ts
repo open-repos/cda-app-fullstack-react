@@ -1,10 +1,14 @@
 //ROUTER DE MON USER 
-import {Router} from 'express'
+import { Router } from 'express'
+import { createUserController } from './useCases/createUser'
+import { loginController } from './useCases/login/index'
 
-const userRouter = Router ();
+const userRouter: Router = Router();
 
-userRouter.get('/',(req, res)=> {
-    console.log('GET USERS')
-})
+//Create
+userRouter.post('/', (req, res) => createUserController.execute(req, res))
 
-export {userRouter}
+//Authenticate
+userRouter.post('/authenticate', (req, res) => loginController.execute(req, res))
+
+export { userRouter }

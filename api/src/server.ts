@@ -16,7 +16,6 @@ export const createServer = async () => {
     server.use(cors({
         origin:"http://localhost:1234"
     }))
-    
 
     //On rajoute le router à notre server
     //Il sera accessible sur la route APP_BASE_URL, ici -> /api/v1/
