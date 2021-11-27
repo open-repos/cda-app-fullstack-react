@@ -39,7 +39,7 @@ VOIR Lien UTILES RESTAPI sur notion.
 - Création d'un fichier `
 index.ts`.
 
-```
+```ts
 const greetings = async () => {
     const message: string = "Hello CPROM"
     console.log(typeof message)
@@ -53,13 +53,13 @@ greetings();
 
 - Dans le package "`package.json`" il est possible de créer des `scripts`pour pouvoir executer ces scripts de bases de cette manière "npm run 'nom du scrip'" , exemple :
 
-    ```
+    ```sh
     npm run build
     ```
 
-    Ci dessous ce trouve les script ajouté dans le fichier "`package.son`" :
+    Ci dessous ce trouve les script ajouté dans le fichier "`package.json`" :
 
-    ```
+    ```json
     "scripts": {
     "watch": "npx tsc -w",
     "build": "npx tsc",
@@ -134,15 +134,15 @@ Dans ce fichier, on va :
 - ATTENTION , il ne faut pas indiquer directement le port dans notre fichier script "`.ts`". Il faut créer des variables d'environnements. Pour cela il faut créer un fichier "`.env`" à la racine du dépot/projet local .
   - Pour ajouter des variables d'environnent dans le "`.env`" , on va d'abord éxécuter la comamnde:
 
-        ```sh
-        npm i -D dotenv
-        ```
+      ```sh
+      npm i -D dotenv
+      ```
 
   - On peut ensuite importer cette libraire "``dotenv`" dans notre fichier "`ts`" avec la commande suivante :
 
-        ```ts
-        import dotenv from 'dotenv'
-        ```
+      ```ts
+      import dotenv from 'dotenv'
+      ```
 
   - Le fichier "`.env`" accepte donc la définition de varibale , voir exemple ci dessous :
 
@@ -153,7 +153,7 @@ Dans ce fichier, on va :
 
 On pense à re-executer les deux commandes suivantes pour "build" et "watch"  (grâce aux deux scripts créés dans notre package.json) l'execution de notre fichier "typescript" :
 
-```ts
+```sh
 npm run dev
 npm run watch
 ```
@@ -353,4 +353,5 @@ Organisation de nos dossiers :
 - Vidéos LiveCoding: Enregistrement Partie 9 - Front Implementation Authentification  📹
 
 Router en Back ce sont des endpoints qui va gérer les routes.
-Router en Front est géré par React / Angular. Gérez a ajavascript en fonctin du path renseigné. Les components seront impacté par le path selon ce que l'on aura implémenté dans le code. 
+Router en Front est géré par React / Angular. Gérez avec javascript en fonctin du path renseigné. Les components seront impacté par le path selon ce que l'on aura implémenté dans le code. 
+
